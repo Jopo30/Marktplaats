@@ -34,3 +34,6 @@ Gebruik de bestaande dashboardtoegangscode als wachtwoord. Optioneel 30 dagen in
 ## Categorieën en nieuwprijzen
 36 hoofdcategorieën en bijbehorende subcategorieën overgenomen van Marktplaats op 9 november 2026. De keuze wordt gevalideerd en als l1CategoryId/l2CategoryId meegestuurd; categorie zonder zoekterm is toegestaan. De cache onderscheidt categorieën.
 Nieuwprijsreferenties zijn handmatig gecontroleerde winkelprijzen voor Makita DJR187Z, DJR186Z, DHP484Z en DTM51Z, incl. btw en excl. verzending. Alleen passende losse machines worden vergeleken. Onbekende/afwijkende uitvoeringen en referenties ouder dan 30 dagen tonen onbekend. Geen automatische prijsfeed of winstclaim.
+
+## Nieuw ontwerp (17 november 2026)
+Licht responsief dashboard met productfoto's van toegestane Marktplaats-imagehosts, modelkeuze, client-side sorteren op prijs/afstand/prijsvergelijking en filter op vergelijkbare nieuwprijzen. Bij een mislukte zoekopdracht blijven eerdere resultaten zichtbaar met expliciete melding. Zes winkelreferenties: ook DTD152Z en DDF482Z toegevoegd, met eigen controledatum. Referenties verlopen na 30 dagen; de modelkeuze toont alleen geldige referenties. Nog geen automatische winkelprijsfeed, installeerbare webapp, App Store-publicatie of abonnementen.

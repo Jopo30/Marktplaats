@@ -2,6 +2,14 @@
 // See LICENSE-PonClick. This adapter does not run an MCP server.
 import {comparison} from './prices.mjs';
 import catalog from './categories.json' with {type:'json'};
+export function listingImage(item){
+  try{
+    const raw=item.pictures?.[0]?.largeUrl || item.pictures?.[0]?.mediumUrl || item.imageUrls?.[0];
+    if(!raw)return null;
+    const url=new URL(raw.startsWith('//')?'https:'+raw:raw);
+    return url.protocol==='https:' && ['images.marktplaats.com','mp.images.icas.io'].includes(url.hostname)?url.href:null;
+  }catch{return null;}
+}
 export function validate(input) {
   const query = String(input.query || '').trim();
   const postcode = String(input.postcode || '').replace(/\s/g, '').toUpperCase();
@@ -30,7 +38,7 @@ export function normalize(data, maxPrice) {
     if (/defect|werkt niet|werkt.{0,12}niet meer|niet werkend|reparatie|voor onderdelen|gaat.{0,20}niet.{0,12}aan|kapot|doet.{0,12}niet|ongetest/i.test(text + ' ' + condition)) return [];
     if (/te huur|huurprijs|verhuur|gezocht|reeds verkocht/i.test(text)) return [];
     return [{id,title:String(item.title || ''),description:String(item.description || ''),price:cents/100,
-      city:String(item.location?.cityName || ''),distanceKm:distance/1000,condition,
+      city:String(item.location?.cityName || ''),distanceKm:distance/1000,condition,imageUrl:listingImage(item),
       url:'https://link.marktplaats.nl/' + id,assessment:'Werking controleren',valuation:'Onvoldoende prijsdata voor winstberekening'}];
   });
 }

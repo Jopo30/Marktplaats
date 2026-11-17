@@ -2,6 +2,7 @@ import http from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {checkPassword,createSession,validSession,sessionCookie,sessionFrom} from './auth.mjs';
 import {search,validate} from './provider.mjs';
+import {references} from './prices.mjs';
 const token = process.env.DEALHUNTER_ACCESS_TOKEN || '';
 const enabled = process.env.SEARCH_ENABLED === 'true';
 const production = process.env.NODE_ENV === 'production';
@@ -17,12 +18,13 @@ http.createServer(async (req,res) => {
   try {
     const path = new URL(req.url,'http://localhost').pathname;
     if (req.method === 'GET' && path === '/health') return send(res,200,{ok:true});
+    if (req.method === 'GET' && path === '/api/models') return send(res,200,{models:references.filter(r=>Date.now()-Date.parse(r.checkedAt+'T00:00:00Z')<=30*86400000).map(r=>r.model)});
     if (req.method === 'GET' && path === '/api/session') return send(res,200,{authenticated:authorized(req)});
     if (req.method === 'GET' && ['/','/app.js','/style.css','/categories.json'].includes(path)) {
       const file = path === '/' ? 'index.html' : path.slice(1);
       const content = await readFile(new URL(file,import.meta.url));
       res.writeHead(200,{'Content-Type':file.endsWith('.json')?'application/json; charset=utf-8':file.endsWith('.js')?'text/javascript':file.endsWith('.css')?'text/css':'text/html; charset=utf-8',
-        'Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'",
+        'Content-Security-Policy':"default-src 'self'; img-src 'self' https://images.marktplaats.com https://mp.images.icas.io; script-src 'self'; style-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'",
         'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Cache-Control':'no-store'});
       return res.end(content);
     }

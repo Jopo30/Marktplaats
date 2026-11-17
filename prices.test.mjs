@@ -3,6 +3,11 @@ import assert from 'node:assert/strict';
 import {comparison} from './prices.mjs';
 const now=Date.parse('2026-11-09');
 const item={title:'Makita DJR187 18V reciprozaag body',description:'Zonder accu',price:110};
+test('new references retain their own review date and expire individually',()=>{
+  const p=comparison({title:'Makita DTD152Z',description:'',price:50},Date.parse('2026-11-17'));
+  assert.equal(p.amount,77.51);assert.equal(p.difference,27.51);assert.equal(p.checkedAt,'2026-11-17');
+  assert.equal(comparison({title:'Makita DDF482Z',price:40},Date.parse('2026-12-18')).amount,null);
+});
 test('compares sourced body price and calculates exact difference',()=>{
  const p=comparison(item,now);assert.equal(p.amount,193.59);assert.equal(p.difference,83.59);assert.equal(p.percentage,43);assert.ok(p.url.startsWith('https://'));
 });

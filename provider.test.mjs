@@ -1,6 +1,12 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {normalize,validate,search} from './provider.mjs';
+import {normalize,validate,search,listingImage} from './provider.mjs';
+test('only displays trusted HTTPS listing pictures',()=>{
+  assert.equal(listingImage({imageUrls:['//images.marktplaats.com/photo.jpg']}),'https://images.marktplaats.com/photo.jpg');
+  assert.equal(listingImage({pictures:[{largeUrl:'https://evil.example/photo.jpg'}]}),null);
+  assert.equal(listingImage({pictures:[{largeUrl:'http://images.marktplaats.com/photo.jpg'}]}),null);
+  assert.equal(listingImage({}),null);
+});
 const listing=(id='m123',extra={})=>({itemId:id,title:'Makita',description:'Gebruikt',priceInfo:{priceType:'FIXED',priceCents:10000},location:{distanceMeters:10000,cityName:'Harlingen'},...extra});
 test('validates category hierarchy and sends category-only searches',async()=>{
   const input={query:'',postcode:'8861AA',maxPrice:250,categoryId:239,subcategoryId:241};
