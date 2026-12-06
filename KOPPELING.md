@@ -1,4 +1,4 @@
-# Marktplaats Dealhunter — koppeling (ontwerp)
+# De Sneuper — Marktplaats-koppeling (ontwerp)
 
 Status: lokale proef met handmatig zoeken via de website-zoekinterface. Het dashboard toont echte resultaten na een zoekopdracht. Nog niet op Render gepubliceerd. Zie README.md voor starten en beperkingen. Onderstaand ontwerp voor automatische monitoring, database, waardebepaling en Telegram blijft toekomstig werk.
 

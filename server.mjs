@@ -20,10 +20,10 @@ http.createServer(async (req,res) => {
     if (req.method === 'GET' && path === '/health') return send(res,200,{ok:true});
     if (req.method === 'GET' && path === '/api/models') return send(res,200,{models:references.filter(r=>Date.now()-Date.parse(r.checkedAt+'T00:00:00Z')<=30*86400000).map(r=>r.model)});
     if (req.method === 'GET' && path === '/api/session') return send(res,200,{authenticated:authorized(req)});
-    if (req.method === 'GET' && ['/','/app.js','/style.css','/categories.json'].includes(path)) {
+    if (req.method === 'GET' && ['/','/app.js','/style.css','/categories.json','/brand.svg'].includes(path)) {
       const file = path === '/' ? 'index.html' : path.slice(1);
       const content = await readFile(new URL(file,import.meta.url));
-      res.writeHead(200,{'Content-Type':file.endsWith('.json')?'application/json; charset=utf-8':file.endsWith('.js')?'text/javascript':file.endsWith('.css')?'text/css':'text/html; charset=utf-8',
+      res.writeHead(200,{'Content-Type':file.endsWith('.svg')?'image/svg+xml':file.endsWith('.json')?'application/json; charset=utf-8':file.endsWith('.js')?'text/javascript':file.endsWith('.css')?'text/css':'text/html; charset=utf-8',
         'Content-Security-Policy':"default-src 'self'; img-src 'self' https://images.marktplaats.com https://mp.images.icas.io; script-src 'self'; style-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'",
         'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Cache-Control':'no-store'});
       return res.end(content);
@@ -71,4 +71,4 @@ http.createServer(async (req,res) => {
     catch(e) {return send(res,502,{error:e.name==='TimeoutError'?'Marktplaats reageert niet op tijd.':e.message});}
     finally {busy=false;}
   } catch {send(res,500,{error:'De aanvraag kon niet worden verwerkt.'});}
-}).listen(Number(process.env.PORT || 3000),process.env.HOST || '127.0.0.1',()=>console.log('Dealhunter gestart.'));
+}).listen(Number(process.env.PORT || 3000),process.env.HOST || '127.0.0.1',()=>console.log('De Sneuper gestart.'));

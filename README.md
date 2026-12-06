@@ -1,4 +1,6 @@
-# Dealhunter: handmatige proef
+# De Sneuper: handmatige proef
+
+Ontdek. Vergelijk. Bespaar. De Sneuper is de nieuwe naam van Dealhunter. De bestaande technische pakketnaam, sessiecookie en omgevingsvariabele `DEALHUNTER_ACCESS_TOKEN` blijven behouden voor hosting- en sessiecompatibiliteit. Het lokale beeldmerk `brand.svg` dient ook als favicon.
 
 Deze versie vervangt het demodashboard door een Node 22-server met een zoekknop.
 De provider gebruikt de zoekmethode uit PonClick/marktplaats-mcp (referentiecommit
