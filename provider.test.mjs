@@ -7,7 +7,7 @@ test('only displays trusted HTTPS listing pictures',()=>{
   assert.equal(listingImage({pictures:[{largeUrl:'http://images.marktplaats.com/photo.jpg'}]}),null);
   assert.equal(listingImage({}),null);
 });
-const listing=(id='m123',extra={})=>({itemId:id,title:'Makita',description:'Gebruikt',priceInfo:{priceType:'FIXED',priceCents:10000},location:{distanceMeters:10000,cityName:'Harlingen'},...extra});
+const listing=(id='m123',extra={})=>({itemId:id,date:new Date().toISOString(),title:'Makita',description:'Gebruikt',priceInfo:{priceType:'FIXED',priceCents:10000},location:{distanceMeters:10000,cityName:'Harlingen'},...extra});
 test('validates category hierarchy and sends category-only searches',async()=>{
   const input={query:'',postcode:'8861AA',maxPrice:250,categoryId:239,subcategoryId:241};
   assert.throws(()=>validate({...input,categoryId:1}));
@@ -34,9 +34,16 @@ test('sends distance and condition filters and does not retry blocked requests',
   let calls=0;
   await assert.rejects(search({query:'Makita',postcode:'8861 AA',maxPrice:250},async url=>{
     calls++;assert.equal(url.searchParams.get('distanceMeters'),'100000');
+    assert.equal(url.searchParams.get('sortBy'),'OPTIMIZED_DATE');
     assert.equal(url.searchParams.get('postcode'),'8861AA');
     assert.equal(url.searchParams.get('attributesById[]'),'32');
     return {status:403,ok:false};
   }),/beperkt/);
   assert.equal(calls,1);
+});
+
+test('only accepts verifiable publication timestamps within 48 hours',()=>{
+  const now=Date.parse('2026-12-06T12:00:00Z');
+  const items=[listing('m1',{date:'2026-12-04T12:00:00Z'}),listing('m2',{date:'2026-12-04T11:59:59Z'}),listing('m3',{date:null}),listing('m4',{date:'Vandaag'}),listing('m5',{date:'2026-12-06T12:00:01Z'}),listing('m6',{date:'2026-12-06T11:00:00Z'})];
+  assert.deepEqual(normalize({listings:items},250,now).map(x=>x.id),['m1','m6']);
 });

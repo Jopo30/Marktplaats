@@ -64,7 +64,7 @@ function renderListings(){
     const fallback=el('span','no-photo','Geen foto beschikbaar');media.append(fallback);
     if(item.imageUrl){const img=el('img');img.src=item.imageUrl;img.alt=item.title;img.loading='lazy';img.referrerPolicy='no-referrer';img.addEventListener('load',()=>{fallback.hidden=true;},{once:true});img.addEventListener('error',()=>{img.remove();fallback.hidden=false;},{once:true});media.append(img);}
     media.append(el('span','badge'+(known?' matched':''),known?'Winkelreferentie beschikbaar':'Uitvoering controleren'));
-    body.append(el('h3','',item.title),el('p','location',item.city+' · '+item.distanceKm.toFixed(1)+' km'));
+    body.append(el('h3','',item.title),el('p','location',item.city+' · '+item.distanceKm.toFixed(1)+' km · '+new Date(item.publishedAt).toLocaleString('nl-NL')));
     const row=el('div','price-row'),ask=el('div','price-column'),retail=el('div','price-column secondary');
     ask.append(el('span','','Vraagprijs'),el('strong','',euro(item.price)));
     retail.append(el('span','','Indicatieve nieuwprijs'),el('strong',known?'':'unknown',known?euro(ref.amount):'Niet beschikbaar'));
@@ -90,7 +90,7 @@ form.addEventListener('submit',async event=>{
     if(response.status===401){showSession(false);loginStatus.textContent='Je sessie is verlopen. Log opnieuw in.';}
     if(!response.ok)throw Error(data.error||'Ophalen mislukt.');
     currentListings=data.listings;renderListings();
-    status.textContent=(data.cached?'Uit de cache':'Opgehaald')+' · '+new Date(data.fetchedAt).toLocaleString('nl-NL')+' · Maximaal 50 kandidaten bekeken.';
+    status.textContent=(data.cached?'Uit de cache':'Opgehaald')+' · '+new Date(data.fetchedAt).toLocaleString('nl-NL')+' · Maximaal 50 kandidaten bekeken · geplaatst in de afgelopen 48 uur.';
   }catch(error){status.dataset.error='true';status.textContent=error.message+(currentListings.length?' De vorige zoekresultaten staan hieronder.':'');}
   finally{button.disabled=false;button.textContent='Zoek advertenties →';}
 });

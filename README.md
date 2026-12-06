@@ -40,3 +40,6 @@ Nieuwprijsreferenties zijn handmatig gecontroleerde winkelprijzen voor Makita DJ
 
 ## Nieuw ontwerp (17 november 2026)
 Licht responsief dashboard met productfoto's van toegestane Marktplaats-imagehosts, modelkeuze, client-side sorteren op prijs/afstand/prijsvergelijking en filter op vergelijkbare nieuwprijzen. Bij een mislukte zoekopdracht blijven eerdere resultaten zichtbaar met expliciete melding. Zes winkelreferenties: ook DTD152Z en DDF482Z toegevoegd, met eigen controledatum. Referenties verlopen na 30 dagen; de modelkeuze toont alleen geldige referenties. Nog geen automatische winkelprijsfeed, installeerbare webapp, App Store-publicatie of abonnementen.
+
+## Recente advertenties
+De zoekadapter vraagt datumvolgorde aan en toont alleen kandidaten met een expliciete plaatsingstijd binnen de afgelopen 48 uur. Ontbrekende, ambigue en toekomstige tijdstippen worden uitgesloten. De cache past de leeftijdsgrens opnieuw toe. De onofficiële bron en datumvelden moeten nog live worden gevalideerd.

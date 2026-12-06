@@ -1,7 +1,7 @@
 import http from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {checkPassword,createSession,validSession,sessionCookie,sessionFrom} from './auth.mjs';
-import {search,validate} from './provider.mjs';
+import {search,validate,MAX_AGE_MS} from './provider.mjs';
 import {references} from './prices.mjs';
 const token = process.env.DEALHUNTER_ACCESS_TOKEN || '';
 const enabled = process.env.SEARCH_ENABLED === 'true';
@@ -54,7 +54,7 @@ http.createServer(async (req,res) => {
     let input;
     try {input = validate(JSON.parse(raw));} catch(e) {return send(res,400,{error:e.message});}
     const key = JSON.stringify(input), cached = cache.get(key);
-    if (cached && Date.now()-Date.parse(cached.fetchedAt)<300000) return send(res,200,{...cached,cached:true});
+    if (cached && Date.now()-Date.parse(cached.fetchedAt)<300000) return send(res,200,{...cached,listings:cached.listings.filter(item=>Date.now()-Date.parse(item.publishedAt)<=MAX_AGE_MS),cached:true});
     if (busy) return send(res,429,{error:'Er wordt nog een zoekopdracht opgehaald. Probeer het zo nog eens.'});
     const waitSeconds=Math.ceil((5000-(Date.now()-lastAttempt))/1000);
     if (waitSeconds>0) {

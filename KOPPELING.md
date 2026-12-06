@@ -5,6 +5,7 @@ Status: lokale proef met handmatig zoeken via de website-zoekinterface. Het dash
 ## Zoekinstellingen
 - Zoekbereik: alle beschikbare Marktplaats-categorieën; prijsreferenties worden per productgroep uitgebreid.
 - Middelpunt: Harlingen (voor officiële API is een volledige postcode nodig).
+- Leeftijd: maximaal 48 uur sinds plaatsing, met verifieerbare tijdstempel.
 - Radius: 100 km = 100000 meter.
 - Max. aankoopprijs: €250.
 - Minimale geschatte nettowinst: €50.
