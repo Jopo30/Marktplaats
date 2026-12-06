@@ -3,7 +3,7 @@
 Status: lokale proef met handmatig zoeken via de website-zoekinterface. Het dashboard toont echte resultaten na een zoekopdracht. Nog niet op Render gepubliceerd. Zie README.md voor starten en beperkingen. Onderstaand ontwerp voor automatische monitoring, database, waardebepaling en Telegram blijft toekomstig werk.
 
 ## Zoekinstellingen
-- Start: Makita, DeWalt, Milwaukee; later Gaming en Camera.
+- Zoekbereik: alle beschikbare Marktplaats-categorieën; prijsreferenties worden per productgroep uitgebreid.
 - Middelpunt: Harlingen (voor officiële API is een volledige postcode nodig).
 - Radius: 100 km = 100000 meter.
 - Max. aankoopprijs: €250.

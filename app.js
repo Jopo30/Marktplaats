@@ -57,7 +57,7 @@ function renderListings(){
   if(sort.value==='distance')items.sort((a,b)=>a.distanceKm-b.distanceKm);
   if(sort.value==='comparison')items.sort((a,b)=>Number(b.newPrice?.amount!=null)-Number(a.newPrice?.amount!=null));
   document.querySelector('#count').textContent='('+items.length+')';empty.hidden=items.length>0;
-  if(!items.length){empty.querySelector('h3').textContent='Nog geen passende vondst.';empty.querySelector('p').textContent=comparable.checked?'Geen resultaten met een vergelijkbare nieuwprijs. Probeer een model hierboven of zet het prijsfilter uit.':'Probeer een andere zoekterm, categorie of een hoger budget.';}
+  if(!items.length){empty.querySelector('h3').textContent='Nog geen passende vondst.';empty.querySelector('p').textContent=comparable.checked?'Geen resultaten met een vergelijkbare nieuwprijs. Kies eventueel een model bij de beschikbare prijsreferenties of zet het prijsfilter uit.':'Probeer een andere zoekterm, categorie of een hoger budget.';}
   for(const item of items){
     const ref=item.newPrice,known=ref?.amount!=null;
     const article=el('article','product-card'),media=el('div','product-media'),body=el('div','card-body');
