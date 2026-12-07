@@ -1,10 +1,11 @@
-# Marktplaats Dealhunter — koppeling (ontwerp)
+# De Sneuper — Marktplaats-koppeling (ontwerp)
 
-Status: ontwerp, **niet live aangesloten**. Het dashboard in index.html bevat uitsluitend demo-advertenties.
+Status: lokale proef met handmatig zoeken via de website-zoekinterface. Het dashboard toont echte resultaten na een zoekopdracht. Nog niet op Render gepubliceerd. Zie README.md voor starten en beperkingen. Onderstaand ontwerp voor automatische monitoring, database, waardebepaling en Telegram blijft toekomstig werk.
 
 ## Zoekinstellingen
-- Start: Makita, DeWalt, Milwaukee; later Gaming en Camera.
+- Zoekbereik: alle beschikbare Marktplaats-categorieën; prijsreferenties worden per productgroep uitgebreid.
 - Middelpunt: Harlingen (voor officiële API is een volledige postcode nodig).
+- Leeftijd: maximaal 48 uur sinds plaatsing, met verifieerbare tijdstempel.
 - Radius: 100 km = 100000 meter.
 - Max. aankoopprijs: €250.
 - Minimale geschatte nettowinst: €50.
@@ -32,3 +33,4 @@ Endpoint GET /v2/search; gedocumenteerde filters: query, postCode, distance, lim
 - Live integratietests en monitoring.
 
 Bestaande tradingservices en repositories blijven buiten scope.
+
